@@ -1,0 +1,30 @@
+# System Specifications for Lab Environment
+# Commands used:
+#   uname -a
+#   lsb_release -a (Linux)
+#   free -h
+#   df -h
+#   suricata --build-info | grep -i nfq
+
+Host System:
+- OS: Ubuntu 22.04.4 LTS (example, replace with yours)
+- Kernel: Linux kali 6.9.5-amd64 #1 SMP PREEMPT_DYNAMIC
+- CPU: 4 vCPUs
+- RAM: 8 GB
+- Disk: 40 GB
+
+VMs:
+1. pfSense (2.7.2)
+   - 2 vCPU, 2 GB RAM
+   - Interfaces: WAN (em0), LAN (em1)
+2. Kali Linux (2024.3)
+   - 2 vCPU, 2 GB RAM
+   - Tools: nmap 7.94, hping3 3.0, dig 9.18
+3. Metasploitable 2
+   - 1 vCPU, 1 GB RAM
+   - Services: FTP, SSH, Apache, MySQL
+
+Suricata Build Info:
+- Version: 7.0.5
+- NFQUEUE support: enabled
+- eve.json output: enabled

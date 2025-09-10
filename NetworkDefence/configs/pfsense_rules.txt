@@ -1,0 +1,20 @@
+# pfSense Firewall Rules for Network Defense Toolkit
+# Exported from pfSense GUI (Firewall → Rules → LAN)
+
+# Rule 1: Block SYN stealth scans from attacker (Kali)
+Action: Block
+Interface: LAN
+Protocol: TCP
+Source: Kali (192.168.1.100)
+Destination: Metasploitable (192.168.1.10)
+Destination Port: any
+TCP Flags: SYN set, ACK not set
+Description: Block SYN stealth scans
+
+# Rule 2: Allow normal traffic
+Action: Pass
+Interface: LAN
+Protocol: any
+Source: LAN net
+Destination: any
+Description: Allow normal traffic

@@ -1,0 +1,8 @@
+# nftables baseline ruleset (before applying any defense rules)
+# Command used:
+#   sudo nft list ruleset
+
+table inet filter {
+}
+
+# Empty baseline confirms no nftables firewall rules are present.

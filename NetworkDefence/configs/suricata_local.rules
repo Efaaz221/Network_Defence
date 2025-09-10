@@ -1,0 +1,10 @@
+# Suricata Local Rules for IDS/IPS
+
+# Rule 1: Detect SYN Flood (threshold)
+alert tcp any any -> 192.168.1.10 80 (msg:"SYN Flood Detected"; flags:S; threshold: type both, track by_dst, count 20, seconds 1; sid:100001; rev:1;)
+
+# Rule 2: Detect DNS Tunneling (long/random queries)
+alert dns any any -> any any (msg:"Possible DNS Tunneling Detected"; dns.query; content:"example.com"; nocase; pcre:"/^[A-Za-z0-9]{10,}\.example\.com$/"; sid:100002; rev:1;)
+
+# Rule 3: Detect Nmap Scan
+alert tcp any any -> any any (msg:"Nmap Scan Detected"; flags:S; detection_filter: track by_src, count 10, seconds 3; sid:100003; rev:1;)

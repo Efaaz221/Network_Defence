@@ -1,0 +1,23 @@
+# VLAN Segmentation for Network Defense Toolkit (pfSense)
+
+# Interfaces:
+#   em0 → WAN (external)
+#   em1 → LAN (internal)
+# VLANs created on em1
+
+VLAN 10: Victim Network
+  - Subnet: 192.168.10.0/24
+  - Hosts: Metasploitable VM
+
+VLAN 20: Attacker Network
+  - Subnet: 192.168.20.0/24
+  - Hosts: Kali Linux VM
+
+VLAN 30: Management/IDS
+  - Subnet: 192.168.30.0/24
+  - Hosts: pfSense + Suricata box
+
+Rules:
+- Block direct traffic from VLAN 20 → VLAN 10 except via monitored gateway
+- Allow pfSense + Suricata to inspect and log traffic between VLANs
+- Drop unauthorized inter-VLAN communication

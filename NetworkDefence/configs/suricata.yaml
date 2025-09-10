@@ -1,0 +1,31 @@
+# Suricata configuration for Network Defense Toolkit
+# File: /etc/suricata/suricata.yaml
+
+# Enable eve.json for evidence collection
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - dns
+        - http
+        - tls
+
+# Include local rules
+rule-files:
+  - suricata.rules
+  - local.rules
+
+# Default log directory
+default-log-dir: /var/log/suricata/
+
+# NFQUEUE for inline IPS mode (if enabled)
+af-packet:
+  - interface: eth0
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+    copy-mode: ips
+    copy-iface: eth1

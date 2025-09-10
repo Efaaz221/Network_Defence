@@ -1,0 +1,20 @@
+[SIMULATED PCAP CONTENT]
+
+File: before_scan.pcap
+Context: Capture of an Nmap SYN scan BEFORE pfSense firewall rule applied.
+
+Expected packet flow:
+- Attacker (192.168.1.100) sends SYN packets to target (192.168.1.10) on multiple ports.
+- Victim responds with SYN/ACK packets (indicating ports are open) or RST (if closed).
+- Shows firewall did not block anything yet.
+
+Example (textual dump):
+19:40:11.567890 IP 192.168.1.100.34567 > 192.168.1.10.22: Flags [S], seq 1234567890, win 64240
+19:40:11.568001 IP 192.168.1.10.22 > 192.168.1.100.34567: Flags [S.], seq 987654321, ack 1234567891, win 28960
+19:40:11.568234 IP 192.168.1.100.34568 > 192.168.1.10.80: Flags [S], seq 192837465, win 64240
+19:40:11.568345 IP 192.168.1.10.80 > 192.168.1.100.34568: Flags [S.], seq 564738291, ack 192837466, win 28960
+
+Note:
+Replace this file with a real capture:
+  sudo tcpdump -i eth0 -w before_scan.pcap
+  nmap -sS 192.168.1.10

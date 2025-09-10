@@ -1,0 +1,50 @@
+[SIMULATED SURICATA DNS ALERTS]
+
+{
+  "timestamp": "2025-09-10T21:05:01.654321+0000",
+  "event_type": "alert",
+  "src_ip": "192.168.1.100",
+  "src_port": 50505,
+  "dest_ip": "192.168.1.1",
+  "dest_port": 53,
+  "proto": "UDP",
+  "alert": {
+    "action": "allowed",
+    "gid": 1,
+    "signature_id": 1000003,
+    "rev": 1,
+    "signature": "Suspicious DNS Query - Possible Tunneling",
+    "category": "Potential Data Exfiltration",
+    "severity": 2
+  },
+  "dns": {
+    "type": "query",
+    "rrname": "a9f8k3jd9d83jd83.example.com",
+    "rrtype": "A",
+    "tx_id": 12345
+  }
+}
+{
+  "timestamp": "2025-09-10T21:05:02.123456+0000",
+  "event_type": "alert",
+  "src_ip": "192.168.1.100",
+  "src_port": 50506,
+  "dest_ip": "192.168.1.1",
+  "dest_port": 53,
+  "proto": "UDP",
+  "alert": {
+    "action": "allowed",
+    "gid": 1,
+    "signature_id": 1000003,
+    "rev": 1,
+    "signature": "Suspicious DNS Query - Possible Tunneling",
+    "category": "Potential Data Exfiltration",
+    "severity": 2
+  },
+  "dns": {
+    "type": "query",
+    "rrname": "xkd93kd930dkd93kd.example.com",
+    "rrtype": "A",
+    "tx_id": 12346
+  }
+}

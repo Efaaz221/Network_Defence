@@ -1,0 +1,22 @@
+[SIMULATED PCAP CONTENT]
+
+File: after_rule.pcap
+Context: Capture of an Nmap SYN scan AFTER pfSense firewall rule applied.
+
+Expected packet flow:
+- Attacker (192.168.1.100) sends SYN packets to target (192.168.1.10) on multiple ports.
+- pfSense drops or resets the connections.
+- Capture shows no SYN/ACK replies from victim, only outbound SYN attempts or RSTs.
+
+Example (textual dump):
+19:42:01.101234 IP 192.168.1.100.34567 > 192.168.1.10.22: Flags [S], seq 1234567890, win 64240
+19:42:01.101250 IP 192.168.1.10 > 192.168.1.100.34567: Flags [R], seq 0
+19:42:01.101876 IP 192.168.1.100.34568 > 192.168.1.10.80: Flags [S], seq 987654321, win 64240
+(no reply)
+19:42:01.102112 IP 192.168.1.100.34569 > 192.168.1.10.445: Flags [S], seq 192837465, win 64240
+(no reply)
+
+Note:
+Replace this file with a real capture:
+  sudo tcpdump -i eth0 -w after_rule.pcap
+  nmap -sS 192.168.1.10

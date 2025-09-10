@@ -1,0 +1,19 @@
+[SIMULATED PCAP CONTENT]
+
+File: dns_tunnel_test.pcap
+Context: Capture of DNS tunneling test using randomized subdomain queries.
+
+Expected packet flow:
+- Attacker (192.168.1.100) sends crafted DNS queries with random payloads.
+- Queries target the DNS server (192.168.1.1).
+- Shows unusual query lengths, entropy, and frequency — common DNS tunneling indicators.
+
+Example (textual dump excerpt):
+21:05:01.101010 IP 192.168.1.100.50505 > 192.168.1.1.53: 12345+ A? a9f8k3jd9d83jd83.example.com. (54)
+21:05:01.101234 IP 192.168.1.100.50506 > 192.168.1.1.53: 12346+ A? xkd93kd930dkd93kd.example.com. (54)
+21:05:01.101456 IP 192.168.1.100.50507 > 192.168.1.1.53: 12347+ A? o19d82kd9d82kd93.example.com. (54)
+
+Note:
+Replace with real capture:
+  sudo tcpdump -i eth0 port 53 -w dns_tunnel_test.pcap
+  ./dns1_tunnel_test.sh 192.168.1.1
